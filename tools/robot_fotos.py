@@ -53,7 +53,7 @@ OSW = 'https://github.com/google/fonts/raw/main/ofl/oswald/Oswald%5Bwght%5D.ttf'
 base = Image.open('img/hero1.jpg').convert('RGB')
 og = ImageOps.fit(base, (1200, 630), Image.LANCZOS)
 sombra = Image.new('L', (1200, 630)); ds = ImageDraw.Draw(sombra)
-for x in range(1200): ds.line([(x, 0), (x, 630)], fill=int(235 * max(0, 1 - x / 820)))
+for x in range(1200): ds.line([(x, 0), (x, 630)], fill=int(245 * max(0, 1 - x / 1050) ** 0.55))
 og = Image.composite(Image.new('RGB', (1200, 630), (15, 13, 12)), og, sombra)
 d = ImageDraw.Draw(og)
 for i in range(0, 1300, 56):  # franja de barbería
