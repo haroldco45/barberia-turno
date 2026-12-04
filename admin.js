@@ -12,7 +12,7 @@ const msgErr = (e) => { if (e.status === 401 && e.message === 'no_autorizado') s
 async function pintarLogin() {
   $('#lgLang').textContent = L('English', 'Español');
   $('#lgVolver').textContent = L('Ir a la app de clientes', 'Go to client app');
-  $('#lgLbl').textContent = L('Clave', 'Password');
+  $('#lgLbl').textContent = L('Clave', 'Password'); $('#lgVer').textContent = L('Mostrar la clave', 'Show password');
   try {
     const { configurado } = await B.api('admin/estado');
     A.primeraVez = !configurado;
@@ -22,7 +22,7 @@ async function pintarLogin() {
   } catch (e) { B.toast(msgErr(e), 'err'); }
 }
 async function entrar() {
-  const c = $('#clave').value;
+  const c = $('#clave').value.trim();
   try {
     const r = await B.api('admin/login', { method: 'POST', body: { clave: c } });
     A.clave = c; localStorage.setItem('barb_clave', c);
@@ -311,7 +311,7 @@ function ajustes() {
     try { A.cfg = (await api('config', { method: 'POST', body: { config } })).config; B.toast(L('Ajustes guardados', 'Settings saved'), 'ok'); pintarMarco(); } catch (e) { B.toast(msgErr(e), 'err'); }
   };
   $('#aCambiar').onclick = async () => {
-    const n = $('#aClave').value;
+    const n = $('#aClave').value.trim();
     try { await api('clave', { method: 'POST', body: { nueva: n } }); A.clave = n; localStorage.setItem('barb_clave', n); $('#aClave').value = ''; B.toast(L('Clave cambiada', 'Password changed'), 'ok'); } catch (e) { B.toast(msgErr(e), 'err'); }
   };
 }
@@ -336,6 +336,7 @@ function backup() {
 
 /* ---------- Arranque ---------- */
 $('#entrar').onclick = entrar;
+$('#verClave').onchange = (e) => ($('#clave').type = e.target.checked ? 'text' : 'password');
 $('#clave').onkeydown = (e) => e.key === 'Enter' && entrar();
 $('#salir').onclick = salir;
 const cambiarIdioma = (e) => { e && e.preventDefault(); B.setLang(B.lang === 'es' ? 'en' : 'es'); if (A.cfg && A.clave) pintarMarco(); else pintarLogin(); };

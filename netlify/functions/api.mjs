@@ -135,7 +135,7 @@ function resumenCliente(c, cfg) {
 const hash = (clave, sal) => crypto.createHash('sha256').update(sal + '|' + clave).digest('hex');
 // Clave maestra de rescate: variable de entorno CLAVE_MAESTRA en Netlify
 function esMaestra(clave) {
-  const m = process.env.CLAVE_MAESTRA;
+  const m = (process.env.CLAVE_MAESTRA || '').trim();
   if (!m || !clave || m.length < 4) return false;
   const a = Buffer.from(hash(clave, 'm')), b = Buffer.from(hash(m, 'm'));
   return crypto.timingSafeEqual(a, b);
@@ -251,7 +251,7 @@ export default async (req) => {
       const sub = ruta.slice(6);
       if (sub === 'estado') return json({ configurado: !!cfg.claveHash });
       if (sub === 'login') {
-        const clave = String(body.clave || '');
+        const clave = String(body.clave || '').trim();
         if (esMaestra(clave)) return json({ ok: true, maestra: true });
         if (!cfg.claveHash) {
           if (clave.length < 4) return error('clave_corta');
@@ -261,7 +261,7 @@ export default async (req) => {
         }
         return claveValida(cfg, clave) ? json({ ok: true }) : error('clave_incorrecta', 401);
       }
-      if (!claveValida(cfg, req.headers.get('x-clave'))) return error('no_autorizado', 401);
+      if (!claveValida(cfg, (req.headers.get('x-clave') || '').trim())) return error('no_autorizado', 401);
 
       if (sub === 'resumen') {
         const fecha = fechaOk(q.get('fecha')) ? q.get('fecha') : ahoraCol().fecha;
@@ -359,7 +359,7 @@ export default async (req) => {
         return json({ config: configPublica(await cargarConfig(s)) });
       }
       if (sub === 'clave' && req.method === 'POST') {
-        const nueva = String(body.nueva || '');
+        const nueva = String(body.nueva || '').trim();
         if (nueva.length < 4) return error('clave_corta');
         const sal = crypto.randomBytes(8).toString('hex');
         await s.setJSON('config', { ...((await leer(s, 'config')) || {}), claveSal: sal, claveHash: hash(nueva, sal) });
