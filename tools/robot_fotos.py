@@ -2,7 +2,7 @@
 import json, io, os, sys, urllib.request, urllib.parse
 from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageFilter
 UA = {'User-Agent': 'VibrasPositivasHM-Barberia/1.0 (haroldco45@users.noreply.github.com)'}
-SITIO = os.environ.get('SITIO', 'barberia-turnos.netlify.app')
+SITIO = os.environ.get('SITIO', 'barberia-turno.netlify.app')
 NOMBRE = os.environ.get('NOMBRE', 'LA BARBERÍA')
 def get(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60).read()
