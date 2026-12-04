@@ -27,6 +27,7 @@ async function entrar() {
     const r = await B.api('admin/login', { method: 'POST', body: { clave: c } });
     A.clave = c; localStorage.setItem('barb_clave', c);
     if (r.creada) B.toast(L('Clave creada. Guárdala bien.', 'Password created. Keep it safe.'), 'ok');
+    if (r.maestra) { A.tab = 'ajustes'; setTimeout(() => B.toast(L('Entraste con la clave maestra. Pon una clave nueva abajo.', 'Signed in with master key. Set a new password below.'), 'ok'), 600); }
     abrirApp();
   } catch (e) { B.toast(msgErr(e), 'err'); }
 }

@@ -133,7 +133,15 @@ function resumenCliente(c, cfg) {
 
 /* ---------------- Seguridad admin ---------------- */
 const hash = (clave, sal) => crypto.createHash('sha256').update(sal + '|' + clave).digest('hex');
+// Clave maestra de rescate: variable de entorno CLAVE_MAESTRA en Netlify
+function esMaestra(clave) {
+  const m = process.env.CLAVE_MAESTRA;
+  if (!m || !clave || m.length < 4) return false;
+  const a = Buffer.from(hash(clave, 'm')), b = Buffer.from(hash(m, 'm'));
+  return crypto.timingSafeEqual(a, b);
+}
 function claveValida(cfg, clave) {
+  if (esMaestra(clave)) return true;
   if (!cfg.claveHash || !clave) return false;
   const a = Buffer.from(hash(clave, cfg.claveSal)), b = Buffer.from(cfg.claveHash);
   return a.length === b.length && crypto.timingSafeEqual(a, b);
@@ -244,6 +252,7 @@ export default async (req) => {
       if (sub === 'estado') return json({ configurado: !!cfg.claveHash });
       if (sub === 'login') {
         const clave = String(body.clave || '');
+        if (esMaestra(clave)) return json({ ok: true, maestra: true });
         if (!cfg.claveHash) {
           if (clave.length < 4) return error('clave_corta');
           const sal = crypto.randomBytes(8).toString('hex');
