@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin · La Barbería</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="La Barbería · Administrador">
+<meta property="og:image" content="https://barberia-turnos.netlify.app/img/og.jpg">
+<meta name="theme-color" content="#0f0d0c">
+<link rel="manifest" href="manifest-admin.webmanifest">
+<link rel="icon" href="img/icono-192.png">
+<link rel="apple-touch-icon" href="img/icono-192.png">
+<link rel="stylesheet" href="app.css">
+<style>
+.login{min-height:100vh;display:grid;place-items:center;background:linear-gradient(180deg,#0f0d0cbb,#0f0d0c),url(img/admin.jpg) center/cover}
+.login .panel{width:min(400px,92vw);backdrop-filter:blur(8px);background:#1b1816e6}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0;position:sticky;top:60px;z-index:20;background:var(--bg)}
+nav.tabs button{flex:0 0 auto;background:var(--card2);color:var(--mut);padding:9px 16px;border-radius:99px;font-weight:600;border:1px solid var(--line);transition:.2s}
+nav.tabs button.on{background:var(--oro);color:#1a120a;border-color:var(--oro)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:linear-gradient(150deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:14px;position:relative;overflow:hidden;animation:entra .4s both}
+.kpi::before{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:#e2a54f14}
+.kpi b{display:block;font-family:Oswald;font-size:28px;color:var(--oro2)}
+.kpi span{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+.filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px}
+.filtros>div{flex:1 1 140px}
+.filtros label{margin-top:0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;padding:9px 8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid #2a2622;vertical-align:top}
+tr:hover td{background:#ffffff05}
+.tabla{overflow-x:auto}
+.ag{display:grid;grid-template-columns:100px 1fr;gap:12px;padding:14px;border-radius:16px;background:var(--card2);border:1px solid var(--line);margin-bottom:10px;animation:entra .35s both;border-left:4px solid var(--line)}
+.ag.pendiente{border-left-color:var(--oro)}.ag.en_servicio{border-left-color:#5d8fe0;background:linear-gradient(90deg,#1c2433,var(--card2))}.ag.terminado{border-left-color:var(--ok);opacity:.85}.ag.cancelado,.ag.no_vino{border-left-color:var(--rojo);opacity:.6}
+.ag .h{font-family:Oswald;font-size:20px;color:var(--oro2);line-height:1}
+.ag .h small{display:block;font:12px Inter;color:var(--mut);margin-top:4px}
+.acciones{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.reloj{font-family:Oswald;font-size:26px;color:#8db4ff}
+.barra{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--oro),var(--oro2));border-radius:9px;transition:width 1s}
+.barras{display:flex;align-items:flex-end;gap:4px;height:160px;padding-top:10px}
+.barras div{flex:1;background:linear-gradient(180deg,var(--oro2),#c97d2a);border-radius:6px 6px 0 0;min-height:2px;position:relative;animation:crece .8s both;transform-origin:bottom}
+.barras div span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--mut);white-space:nowrap}
+@keyframes crece{from{transform:scaleY(0)}}
+.serv-ed{display:grid;grid-template-columns:2fr 2fr 1fr 1fr auto;gap:8px;align-items:end;margin-bottom:10px}
+@media(max-width:640px){.serv-ed{grid-template-columns:1fr 1fr}}
+.dias{display:flex;gap:6px;flex-wrap:wrap}
+.dias label{margin:0;display:flex;gap:6px;align-items:center;background:var(--card2);padding:8px 12px;border-radius:99px;border:1px solid var(--line);color:var(--tx)}
+.dias input{width:auto}
+.solo-print{display:none}
+@media print{
+  body{background:#fff;color:#000;font-size:12px}
+  .franja,header.top,nav.tabs,.no-print,.filtros,.toast,footer{display:none!important}
+  .panel,.kpi,.ag{background:#fff!important;border:1px solid #bbb!important;color:#000;break-inside:avoid}
+  .kpi b,.oro,.ag .h{color:#000!important}
+  td,th{border-color:#ccc;color:#000}
+  .solo-print{display:block;margin-bottom:12px}
+  .barras div{background:#555!important}
+  .estado{border:1px solid #999;color:#000!important;background:#fff!important}
+  .mut{color:#444!important}
+}
+</style>
+</head>
+<body>
+<section id="login" class="login">
+  <div class="panel vista">
+    <div class="franja" style="margin:-20px -20px 18px;border-radius:18px 18px 0 0"></div>
+    <h2 id="lgTit">Administrador</h2>
+    <p class="mut" id="lgTxt" style="margin:6px 0 4px"></p>
+    <label id="lgLbl">Clave</label><input id="clave" type="password" autocomplete="current-password">
+    <button class="btn" id="entrar" style="width:100%;margin-top:16px">Entrar</button>
+    <p class="centro" style="margin-top:14px"><a href="index.html" id="lgVolver">Ir a la app de clientes</a> · <a href="#" id="lgLang">English</a></p>
+  </div>
+</section>
+
+<div id="app" class="oculto">
+  <div class="franja"></div>
+  <header class="top"><div class="wrap">
+    <span class="marca" id="marca">La <span>Barbería</span></span>
+    <button class="chip-btn" id="bLang">English</button>
+    <button class="chip-btn" id="salir">Salir</button>
+  </div></header>
+  <div class="wrap">
+    <nav class="tabs" id="tabs"></nav>
+    <div class="solo-print"><h2 id="prTit"></h2><div id="prSub"></div></div>
+    <section id="tab"></section>
+  </div>
+  <footer>Vibras Positivas HM</footer>
+</div>
+<script src="comun.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

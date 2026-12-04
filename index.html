@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Barbería · Turnos</title>
+<meta name="description" content="Pide tu turno en La Barbería: corte de pelo, arreglo de barba o mixto. Elige día y hora desde el celular.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La Barbería · Pide tu turno">
+<meta property="og:description" content="Corte, barba o mixto. Elige día y hora desde tu celular. La app aprende cuánto dura tu servicio.">
+<meta property="og:image" content="https://barberia-turnos.netlify.app/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://barberia-turnos.netlify.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://barberia-turnos.netlify.app/img/og.jpg">
+<meta name="theme-color" content="#0f0d0c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icono-192.png">
+<link rel="apple-touch-icon" href="img/icono-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="franja"></div>
+<header class="top"><div class="wrap">
+  <a class="marca" href="#inicio" id="marca">La <span>Barbería</span></a>
+  <button class="chip-btn" data-ir="mis" data-t="misTurnos"></button>
+  <button class="chip-btn" id="btnLang" data-t="idioma"></button>
+</div></header>
+
+<!-- INICIO -->
+<main id="v-inicio">
+  <section class="hero">
+    <div class="slide" style="background-image:url(img/hero1.jpg)"></div>
+    <div class="slide" style="background-image:url(img/hero2.jpg)"></div>
+    <div class="slide" style="background-image:url(img/hero3.jpg)"></div>
+    <div class="txt">
+      <h1><span id="hNombre">La Barbería</span><em data-t="heroTitulo"></em></h1>
+      <p data-t="heroTexto"></p>
+      <div class="acc"><button class="btn pulso" data-ir="reservar" data-t="empezar"></button>
+      <button class="btn sec" data-ir="mis" data-t="misTurnos"></button></div>
+    </div>
+  </section>
+  <div class="ticker"><div id="ticker"></div></div>
+  <div class="wrap">
+    <div class="servs" id="servsInicio" style="margin-top:26px"></div>
+    <div class="galeria"><div style="background-image:url(img/galeria1.jpg)"></div><div style="background-image:url(img/galeria2.jpg)"></div><div style="background-image:url(img/galeria3.jpg)"></div><div style="background-image:url(img/galeria4.jpg)"></div><div style="background-image:url(img/hero3.jpg)"></div></div>
+    <div class="panel" id="infoLocal"></div>
+  </div>
+</main>
+
+<!-- RESERVAR -->
+<main id="v-reservar" class="oculto"><div class="wrap" style="max-width:720px">
+  <div class="pasos" id="pasos"><div></div><div></div><div></div><div></div></div>
+  <section id="p1" class="vista">
+    <div class="paso-tit" data-t="paso1"></div><h2 style="margin:6px 0 4px" data-t="registrate"></h2>
+    <div class="panel" style="margin-top:14px">
+      <label data-t="celular"></label><input id="cel" inputmode="numeric" maxlength="10" placeholder="3001234567" autocomplete="tel">
+      <label data-t="nombre"></label><input id="nom" autocomplete="name">
+      <div class="grid2"><div><label data-t="direccion"></label><input id="dir" autocomplete="street-address"></div>
+      <div><label data-t="ciudad"></label><input id="ciu" autocomplete="address-level2"></div></div>
+    </div>
+    <button class="btn" id="b1" data-t="continuar" style="width:100%"></button>
+  </section>
+  <section id="p2" class="vista oculto">
+    <div class="paso-tit" data-t="paso2"></div>
+    <h2 style="margin:6px 0 2px"><span data-t="hola"></span>, <span id="saludo" class="oro"></span></h2>
+    <p class="mut" style="margin-bottom:14px"><a href="#" id="cambiar" data-t="noEresTu"></a> <span id="regular"></span></p>
+    <div class="servs" id="servs"></div>
+    <button class="btn sec" style="margin-top:16px" data-atras="1" data-t="atras"></button>
+  </section>
+  <section id="p3" class="vista oculto">
+    <div class="paso-tit" data-t="paso3"></div><h2 style="margin:6px 0 12px" id="servElegido"></h2>
+    <div class="tiempo"><div class="num" id="tMin">--</div><div><b data-t="tuTiempo"></b><small id="tFuente"></small></div></div>
+    <h3 style="font-size:16px;margin-bottom:10px" data-t="eligeFecha"></h3>
+    <div class="fechas" id="fechas"></div>
+    <h3 style="font-size:16px;margin:14px 0 10px" data-t="eligeHora"></h3>
+    <div id="horas"></div>
+    <div style="display:flex;gap:10px;margin-top:20px"><button class="btn sec" data-atras="2" data-t="atras"></button><button class="btn" id="b3" style="flex:1" data-t="continuar" disabled></button></div>
+  </section>
+  <section id="p4" class="vista oculto">
+    <div class="paso-tit" data-t="paso4"></div><h2 style="margin:6px 0 12px" data-t="resumen"></h2>
+    <div class="panel" id="resumen"></div>
+    <div style="display:flex;gap:10px"><button class="btn sec" data-atras="3" data-t="atras"></button><button class="btn" id="b4" style="flex:1" data-t="confirmar"></button></div>
+  </section>
+  <section id="p5" class="vista oculto">
+    <div class="ticket"><div class="foto" id="tkFoto"></div><div class="check"></div>
+      <div class="cuerpo centro"><h2 data-t="listo"></h2><p class="mut" data-t="listoTexto"></p><div id="tkDatos" style="text-align:left;margin:16px 0"></div>
+      <a class="btn wa" id="tkWa" target="_blank" rel="noopener" style="width:100%" data-t="avisarWa"></a>
+      <button class="btn sec" style="width:100%;margin-top:10px" data-ir="mis" data-t="misTurnos"></button></div></div>
+  </section>
+</div></main>
+
+<!-- MIS TURNOS -->
+<main id="v-mis" class="oculto"><div class="wrap" style="max-width:720px;padding-top:24px">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h2 data-t="misTurnos"></h2><button class="chip-btn" id="refMis" data-t="actualizar"></button></div>
+  <div id="listaMis"></div>
+  <button class="btn" data-ir="reservar" data-t="otroTurno" style="width:100%;margin-top:8px"></button>
+</div></main>
+
+<footer><span data-t="hecho"></span> · <a href="creditos.html">Fotos</a> · <a href="admin.html">Admin</a></footer>
+<script src="comun.js"></script>
+<script src="cliente.js"></script>
+</body>
+</html>

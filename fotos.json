@@ -1,0 +1,14 @@
+{
+  "_nota": "Robot de fotos reales (Wikimedia Commons). 'buscar' = búsqueda; 'archivo' = nombre exacto File:... para fijar una foto.",
+  "hero1":    { "buscar": "barber cutting hair barbershop", "ancho": 1600, "alto": 1000 },
+  "hero2":    { "buscar": "barber trimming beard", "ancho": 1600, "alto": 1000 },
+  "hero3":    { "buscar": "barbershop interior chairs", "ancho": 1600, "alto": 1000 },
+  "corte":    { "buscar": "barber haircut clippers fade", "ancho": 900, "alto": 900 },
+  "barba":    { "buscar": "beard trim barber razor", "ancho": 900, "alto": 900 },
+  "mixto":    { "buscar": "barber shaving customer", "ancho": 900, "alto": 900 },
+  "galeria1": { "buscar": "barber shop Colombia", "ancho": 1000, "alto": 1000 },
+  "galeria2": { "buscar": "barber tools scissors comb", "ancho": 700, "alto": 700 },
+  "galeria3": { "buscar": "straight razor shave", "ancho": 700, "alto": 700 },
+  "galeria4": { "buscar": "barber pole", "ancho": 700, "alto": 700 },
+  "admin":    { "buscar": "barbershop chair vintage", "ancho": 1400, "alto": 1400 }
+}
