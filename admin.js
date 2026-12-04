@@ -337,7 +337,7 @@ function backup() {
 /* ---------- Arranque ---------- */
 $('#entrar').onclick = entrar;
 $('#verClave').onchange = (e) => ($('#clave').type = e.target.checked ? 'text' : 'password');
-$('#clave').onkeydown = (e) => e.key === 'Enter' && entrar();
+$('#clave').addEventListener('keydown', (e) => { if (e.key === 'Enter') entrar(); });
 $('#salir').onclick = salir;
 const cambiarIdioma = (e) => { e && e.preventDefault(); B.setLang(B.lang === 'es' ? 'en' : 'es'); if (A.cfg && A.clave) pintarMarco(); else pintarLogin(); };
 $('#bLang').onclick = cambiarIdioma; $('#lgLang').onclick = cambiarIdioma;
